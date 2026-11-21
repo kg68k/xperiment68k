@@ -149,6 +149,7 @@
   * [iocs_datebin](docs/iocs.md#iocs_datebin) ... `IOCS _DATEBIN`で日付データのBCD→バイナリ変換
   * [iocs_dateget](docs/iocs.md#iocs_dateget) ... `IOCS _DATEGET`で日付を取得
   * [iocs_dateset](docs/iocs.md#iocs_dateset) ... `IOCS _DATESET`で日付を設定
+  * [iocs_init_prn](docs/iocs.md#iocs_init_prn) ... `IOCS _INIT_PRN`でプリンター初期化
   * [iocs_jissft](docs/iocs.md#iocs_jissft) ... `IOCS _JISSFT`でJIS文字コードをS-JISに変換
   * [iocs_joyget](docs/iocs.md#iocs_joyget) ... `IOCS _JOYGET`でジョイスティックから入力
   * [iocs_ms_curgt](docs/iocs.md#iocs_ms_curgt) ... `IOCS _MS_CURGT`でマウスカーソルの座標を取得
@@ -160,8 +161,11 @@
   * [iocs_ms_ontm](docs/iocs.md#iocs_ms_ontm) ... `IOCS _MS_ONTM`でマウスボタンを押すまでの時間を計測
   * [iocs_ms_stat](docs/iocs.md#iocs_ms_stat) ... `IOCS _MS_STAT`でマウスカーソルの表示状態を取得
   * [iocs_ontime](docs/iocs.md#iocs_ontime) ... `IOCS _ONTIME`で起動後の経過時間を取得
+  * [iocs_outlpt](docs/iocs.md#iocs_outlpt) ... `IOCS _OUTLPT`でプリンターに直接出力
+  * [iocs_outprn](docs/iocs.md#iocs_outprn) ... `IOCS _OUTPRN`でプリンターに出力
   * [iocs_romver](docs/iocs.md#iocs_romver) ... `IOCS _ROMVER`でROMのバージョンを取得
   * [iocs_sftjis](docs/iocs.md#iocs_sftjis) ... `IOCS _SFTJIS`でS-JIS文字コードをJISに変換
+  * [iocs_snsprn](docs/iocs.md#iocs_snsprn) ... `IOCS _SNSPRN`でプリンターに出力可能か調べる
   * [iocs_timebcd](docs/iocs.md#iocs_timebcd) ... `IOCS _TIMEBCD`で時刻データのバイナリ→BCD変換
   * [iocs_timebin](docs/iocs.md#iocs_timebin) ... `IOCS _TIMEBIN`で時刻データのBCD→バイナリ変換
   * [iocs_timeget](docs/iocs.md#iocs_timeget) ... `IOCS _TIMEGET`で時刻を取得
