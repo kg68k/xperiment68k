@@ -137,6 +137,8 @@
   * [cache_flush](docs/iocs.md#cache_flush) ... `IOCS _SYS_STAT`でMPUキャッシュを消去
   * [cache_st](docs/iocs.md#cache_st) ... `IOCS _SYS_STAT`でMPUキャッシュの設定を取得
   * [iocs_akconv](docs/iocs.md#iocs_akconv) ... `IOCS _AKCONV`でANK文字コードをS-JISに変換
+  * [iocs_alarmget](docs/iocs.md#iocs_alarmget) ... `IOCS _ALARMGET`でアラームの設定を収得
+  * [iocs_alarmmod](docs/iocs.md#iocs_alarmmod) ... `IOCS _ALARMMOD`でアラーム許可・禁止・状態取得
   * [iocs_b_clr_st](docs/iocs.md#iocs_b_clr_st) ... `IOCS _B_CLR_ST`でコンソールの複数行を消去
   * [iocs_b_conmod](docs/iocs.md#iocs_b_conmod) ... `IOCS _B_CONMOD`でカーソルとスクロールを設定
   * [iocs_b_del](docs/iocs.md#iocs_b_del) ... `IOCS _B_DEL`でコンソールの複数行を削除

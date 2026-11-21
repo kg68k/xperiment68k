@@ -9,12 +9,25 @@
 
 
 ## cache_st
-`IOCS _SYS_STAT`でMPUキャッシュの設定を取得し、結果を表示します。  
+`IOCS _SYS_STAT`でMPUキャッシュの設定を取得し、結果を表示します。
 
 
 ## iocs_akconv
 コマンドライン引数で指定したANK文字コードを`IOCS _AKCONV`でS-JISに変換し、
 結果を表示します。
+
+
+## iocs_alarmget
+`IOCS _ALARMGET`でアラームの設定を収得し、結果を表示します。
+
+
+## iocs_alarmmod
+`IOCS _ALARMMOD`でアラーム許可・禁止または状態を取得、結果を表示します。
+
+コマンドライン引数で範囲を指定できます(無指定時は`2`)。
+* `0` ... アラーム禁止。
+* `1` ... アラーム許可。
+* `2` ... 現在のアラーム状態を取得。
 
 
 ## iocs_b_clr_st
