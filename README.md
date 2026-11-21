@@ -150,6 +150,7 @@
   * [iocs_dateget](docs/iocs.md#iocs_dateget) ... `IOCS _DATEGET`で日付を取得
   * [iocs_dateset](docs/iocs.md#iocs_dateset) ... `IOCS _DATESET`で日付を設定
   * [iocs_jissft](docs/iocs.md#iocs_jissft) ... `IOCS _JISSFT`でJIS文字コードをS-JISに変換
+  * [iocs_joyget](docs/iocs.md#iocs_joyget) ... `IOCS _JOYGET`でジョイスティックから入力
   * [iocs_ms_curgt](docs/iocs.md#iocs_ms_curgt) ... `IOCS _MS_CURGT`でマウスカーソルの座標を取得
   * [iocs_ms_curof](docs/iocs.md#iocs_ms_curof) ... `IOCS _MS_CUROF`でマウスカーソルを消去
   * [iocs_ms_curon](docs/iocs.md#iocs_ms_curon) ... `IOCS _MS_CURON`でマウスカーソルを表示
