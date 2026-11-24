@@ -1,7 +1,7 @@
 .title m_pcmset - OPM _M_PCMSET
 
 ;This file is part of Xperiment68k
-;Copyright (C) 2025 TcbnErik
+;Copyright (C) 2026 TcbnErik
 ;
 ;This program is free software: you can redistribute it and/or modify
 ;it under the terms of the GNU General Public License as published by
@@ -16,8 +16,9 @@
 ;You should have received a copy of the GNU General Public License
 ;along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-.include opmdrvdef.mac
+.include macro.mac
 .include filesys.mac
+.include opmdrvdef.mac
 
 .include xputil.mac
 
@@ -39,8 +40,9 @@ ProgramStart:
     bra @f
   1:
     bsr ParseArgAndReadFile
-    move.l d2,d3  ;ノート番号 | 周波数
-    move.l d1,d2  ;データサイズ
+    move.l d0,d2  ;データサイズ
+    move.l d1,d3  ;ノート番号 | 周波数
+    lea (a0),a1   ;データアドレス
   @@:
   OPM _M_PCMSET
   bsr Print$4_4
@@ -55,9 +57,7 @@ PrintUsage:
 
 ParseArgAndReadFile:
   bsr ParseArguments
-  move.l d0,-(sp)
   bsr ReadFile
-  move.l (sp)+,d2  ;ノート番号 | 周波数
   move.l d0,d1
   bpl @f
     DOS_PRINT (strFileReadError,pc)
@@ -84,57 +84,58 @@ ParseArguments:
   move.l d1,d0
   rts
 
+
+;バッファを確保してファイルを読み込む
+;in:  a0.l ファイル名
+;out: d0.l 読み込んだサイズ(>=0)、またはエラーコード(<0)
+;     a0.l バッファ(DOS _MALLOCで確保したもの)
 ReadFile:
-  move #OPENMODE_READ,-(sp)
+  PUSH d1-d3
+  zclr OPENMODE_READ,-(sp)
   pea (a0)
   DOS _OPEN
   addq.l #6,sp
-  move.l d0,d1
+  tst.l d0
   bmi 9f
-    moveq #SEEKMODE_END,d0
-    bsr DosSeek
+    move d0,d3  ;ファイルハンドル
+    move #SEEKMODE_END,-(sp)
+    clr.l -(sp)
+    move d3,-(sp)
+    DOS _SEEK
+    addq.l #8,sp
+    move.l d0,d1
     bmi 8f
-    move.l d0,d2  ;ファイルサイズ
-    moveq #SEEKMODE_SET,d0
-    bsr DosSeek
-    bmi 8f
-
-    move.l d2,-(sp)
-    DOS _MALLOC
-    move.l d0,(sp)+
-    bmi 8f
-      movea.l d0,a1  ;読み込みバッファ
-      move.l d2,-(sp)
-      pea (a1)
-      move d1,-(sp)
-      DOS _READ
-      addq.l #10-4,sp
-      move.l d0,(sp)+
-      bmi 7f
-        move.l d0,d1  ;読み込みサイズをd1に返す
-        bra 8f
-      7:
-      move.l d0,d2
-      pea (a1)
-      DOS _MFREE
-      addq.l #4,sp
-      move.l d2,d0
+      move.l d0,d2  ;ファイルサイズ
+      zclr SEEKMODE_SET,-(sp)
+      clr.l -(sp)
+      move d3,-(sp)
+      DOS _SEEK
+      addq.l #8,sp
+      move.l d0,d1
+      bmi 8f
+        move.l d2,-(sp)
+        DOS _MALLOC
+        addq.l #4,sp
+        move.l d0,d1
+        bmi 8f
+          movea.l d0,a0  ;読み込みバッファ
+          move.l d2,-(sp)
+          pea (a0)
+          move d3,-(sp)
+          DOS _READ
+          lea (10,sp),sp
+          move.l d0,d1
+          bpl 8f
+            pea (a0)
+            DOS _MFREE
+            addq.l #4,sp
     8:
-    move.l d0,d2
-    move d1,-(sp)
+    move d3,-(sp)
     DOS _CLOSE
     addq.l #2,sp
-    move.l d2,d0
+    move.l d1,d0
   9:
-  rts
-
-DosSeek:
-  move d0,-(sp)
-  clr.l -(sp)
-  move d1,-(sp)
-  DOS _SEEK
-  addq.l #8,sp
-  tst.l d0
+  POP d1-d3
   rts
 
 
