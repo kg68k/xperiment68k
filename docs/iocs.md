@@ -12,6 +12,30 @@
 `IOCS _SYS_STAT`でMPUキャッシュの設定を取得し、結果を表示します。
 
 
+## iocs_adpcminp
+コマンドライン引数で指定したバイト数だけ、`IOCS _ADPCMINP`でADPCMデータを録音します。  
+録音したデータは保存されません。
+
+
+## iocs_adpcmmod
+`IOCS _ADPCMMOD`でADPCMの実行を制御し、結果を表示します。
+
+コマンドライン引数で制御内容を指定します。
+* `0` ... 終了。
+* `1` ... 中断。
+* `2` ... 再開。
+* `-s<str>` ... `d1.l`に`<str>`で指定した文字を入れて`IOCS _ADPCMMOD`を実行します。
+  * PCM8.X常駐時に`iocs_adpcmmod -sPCM8`とするとPCM8のバージョンが取得できます。
+
+
+## iocs_adpcmout
+コマンドライン引数で指定したADPCMデータファイルを読み込み、`IOCS _ADPCMOUT`で再生します。
+
+
+## iocs_adpcmsns
+`IOCS _ADPCMSNS`でADPCMの状態を取得し、結果を表示します。
+
+
 ## iocs_akconv
 コマンドライン引数で指定したANK文字コードを`IOCS _AKCONV`でS-JISに変換し、
 結果を表示します。

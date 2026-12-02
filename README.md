@@ -136,6 +136,10 @@
 * [IOCS CALL](docs/iocs.md)
   * [cache_flush](docs/iocs.md#cache_flush) ... `IOCS _SYS_STAT`でMPUキャッシュを消去
   * [cache_st](docs/iocs.md#cache_st) ... `IOCS _SYS_STAT`でMPUキャッシュの設定を取得
+  * [iocs_adpcminp](docs/iocs.md#iocs_adpcminp) ... `IOCS _ADPCMINP`でADPCMデータを録音
+  * [iocs_adpcmmod](docs/iocs.md#iocs_adpcmmod) ... `IOCS _ADPCMMOD`でADPCMの実行を制御
+  * [iocs_adpcmout](docs/iocs.md#iocs_adpcmout) ... `IOCS _ADPCMOUT`でADPCMデータを再生
+  * [iocs_adpcmsns](docs/iocs.md#iocs_adpcmsns) ... `IOCS _ADPCMSNS`でADPCMの状態を取得
   * [iocs_akconv](docs/iocs.md#iocs_akconv) ... `IOCS _AKCONV`でANK文字コードをS-JISに変換
   * [iocs_alarmget](docs/iocs.md#iocs_alarmget) ... `IOCS _ALARMGET`でアラームの設定を収得
   * [iocs_alarmmod](docs/iocs.md#iocs_alarmmod) ... `IOCS _ALARMMOD`でアラーム許可・禁止・状態取得

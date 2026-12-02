@@ -2,6 +2,7 @@
 
 TARGET = \
          cache_flush.x cache_st.x \
+         iocs_adpcminp.x iocs_adpcmmod.x iocs_adpcmout.x iocs_adpcmsns.x \
          iocs_akconv.x iocs_alarmmod.x iocs_alarmget.x \
          iocs_b_clr_st.x iocs_b_conmod.x iocs_b_del.x iocs_b_drvchk.x iocs_b_ins.x \
          iocs_b_print.x iocs_b_putc.x iocs_b_recali.x \
