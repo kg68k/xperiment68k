@@ -297,6 +297,7 @@
   * [dumpenv](docs/process.md#dumpenv) ... 環境変数をすべて表示
   * [dumpstupreg](docs/process.md#dumpstupreg) ... 起動時のレジスタ内容を表示
   * [entryceil](docs/process.md#entryceil) ... 上位メモリから起動する。HUPAIR準拠表示の判別コードの検証用
+  * [envcapacity](docs/process.md#envcapacity) ... 環境変数領域のサイズと使用中サイズを表示
   * [execas](docs/process.md#execas) ... 「ファイルを別名で実行するR形式実行ファイル」を作成
   * [keepceil](docs/process.md#keepceil) ... 上位メモリに常駐する。常駐検査コードの検証用
   * [keepcmem](docs/process.md#keepcmem) ... 上位メモリからメモリを確保して常駐する。常駐検査コードの検証用
